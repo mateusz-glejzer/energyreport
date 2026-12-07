@@ -1,0 +1,13 @@
+apiVersion: kafka.strimzi.io/v1beta2
+kind: KafkaTopic
+metadata:
+  namespace: energyreport
+  name: energyreporttopic
+  labels:
+    strimzi.io/cluster: dev-energyreport-kafka
+spec:
+  partitions: 3
+  replicas: 1
+  config:
+    retention.ms: 604800000
+    min.insync.replicas: 1

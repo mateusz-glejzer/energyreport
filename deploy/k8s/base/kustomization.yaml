@@ -1,0 +1,15 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: energyreport
+
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - secret.yaml
+  - kafka-cluster.yaml
+  - kafka-topic.yaml
+  - orchestrator-deployment.yaml
+  - reportgenerator-deployment.yaml
+  - emailservice-deployment.yaml
+  - api-deployment.yaml

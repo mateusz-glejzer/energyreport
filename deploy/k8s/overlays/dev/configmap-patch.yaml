@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  namespace: energyreport
+  name: energyreport-config
+data:
+  Kafka__BootstrapServers: dev-energyreport-kafka-kafka-bootstrap:9092
+  ReportBlob__BaseUrl: http://minio.energyreport.svc:9000/reports

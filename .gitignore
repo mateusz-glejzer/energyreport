@@ -1,0 +1,11 @@
+bin/
+obj/
+blob-data/
+*.DotSettings.user
+.DS_Store
+.idea/
+.vs/
+*.user
+bench/results/raw/
+bench/.run/
+.run/

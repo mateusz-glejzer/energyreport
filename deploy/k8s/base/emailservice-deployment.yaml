@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: email-service
+  namespace: energyreport
+  labels:
+    app: email-service
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: email-service }
+  template:
+    metadata:
+      labels: { app: email-service }
+    spec:
+      containers:
+        - name: email-service
+          image: energyreport/email-service:latest
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef: { name: energyreport-config }
+            - secretRef: { name: energyreport-secrets }
+          readinessProbe:
+            httpGet: { path: /health/ready, port: 8080 }
+          livenessProbe:
+            httpGet: { path: /health/live, port: 8080 }
+          resources:
+            requests: { cpu: "250m", memory: "256Mi" }
+            limits: { cpu: "1", memory: "512Mi" }
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: email-service-hpa
+  namespace: energyreport
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: email-service
+  minReplicas: 2
+  maxReplicas: 6
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: { type: Utilization, averageUtilization: 70 }
